@@ -124,16 +124,16 @@ export function addCards(gameState: GameState): GameState {
 }
 
 function hasValidSet(cards: Card[]): boolean {
-  let result = false;
-  cards.forEach((c1) => {
-    cards.forEach((c2) => {
-      cards.forEach((c3) => {
-        result = result || isValidSet([c1, c2, c3]).validity;
-      });
-    });
-  });
-
-  return result;
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      for (let k = j + 1; k < cards.length; k++) {
+        if (isValidSet([cards[i], cards[j], cards[k]]).validity) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
 }
 
 export function checkBoardHasValidSet(gameState: GameState): GameState {

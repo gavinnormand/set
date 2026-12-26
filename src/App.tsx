@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { generateBeginningGameState, type GameState } from "./types/GameState";
 import Board from "./components/cards/Board";
-import { addCards, confirmSet, shuffleBoard, toggleCard } from "./game/Engine";
+import {
+  addCards,
+  checkBoardHasValidSet,
+  confirmSet,
+  shuffleBoard,
+  toggleCard,
+} from "./game/Engine";
 
 function App() {
   const [gameState, setGameState] = useState<GameState>(() =>
@@ -43,6 +49,12 @@ function App() {
           onClick={() => setGameState((prev) => addCards(prev))}
         >
           Add Cards
+        </button>
+        <button
+          className="rounded-lg bg-zinc-700 px-4 py-2 text-white transition-colors not-disabled:cursor-pointer hover:bg-zinc-900 disabled:bg-zinc-400"
+          onClick={() => setGameState((prev) => checkBoardHasValidSet(prev))}
+        >
+          Check Board
         </button>
       </div>
     </div>
