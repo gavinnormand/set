@@ -1,5 +1,7 @@
 export type Color = "RED" | "GREEN" | "PURPLE";
 
+export const COLORS: Color[] = ["RED", "GREEN", "PURPLE"];
+
 export function getColorHex(color: Color): string {
   if (color == "RED") {
     return "#ee3943";

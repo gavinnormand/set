@@ -14,7 +14,7 @@ export default function Oval({
   color,
   shading,
   number,
-  height = 100,
+  height = 75,
 }: OvalProps) {
   const id = useId();
 

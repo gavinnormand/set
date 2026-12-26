@@ -14,7 +14,7 @@ export default function Diamond({
   color,
   shading,
   number,
-  height = 100,
+  height = 75,
 }: DiamondProps) {
   const id = useId();
 

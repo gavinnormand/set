@@ -14,7 +14,7 @@ export default function Squiggle({
   color,
   shading,
   number,
-  height = 100,
+  height = 75,
 }: SquiggleProps) {
   const id = useId();
 
