@@ -39,7 +39,7 @@ function App() {
         </button>
         <button
           className="rounded-lg bg-zinc-700 px-4 py-2 text-white transition-colors not-disabled:cursor-pointer hover:bg-zinc-900 disabled:bg-zinc-400"
-          disabled={gameState.board.length != 12}
+          disabled={gameState.board.length == 15 || gameState.deck.length == 0}
           onClick={() => setGameState((prev) => addCards(prev))}
         >
           Add Cards

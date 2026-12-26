@@ -1,8 +1,5 @@
 import type { Card } from "../types/Card";
-import { COLORS } from "../types/Color";
 import type { GameState } from "../types/GameState";
-import { NUMBERS } from "../types/Number";
-import { SHADINGS } from "../types/Shading";
 import { shuffle } from "../utils";
 
 export function toggleCard(card: Card, gameState: GameState): GameState {
@@ -30,7 +27,7 @@ export function toggleCard(card: Card, gameState: GameState): GameState {
   }
 }
 
-function validateSet(cards: Card[]): {
+function isValidSet(cards: Card[]): {
   validity: boolean;
   reason: string[];
 } {
@@ -69,7 +66,7 @@ export function confirmSet(gameState: GameState): GameState {
     };
   }
 
-  const validation = validateSet(gameState.selectedCards);
+  const validation = isValidSet(gameState.selectedCards);
 
   if (!validation.validity) {
     return {
@@ -82,6 +79,16 @@ export function confirmSet(gameState: GameState): GameState {
       board: gameState.board,
       deck: gameState.deck,
       selectedCards: gameState.selectedCards,
+    };
+  } else if (gameState.board.length == 15) {
+    return {
+      stage: gameState.stage,
+      message: null,
+      board: gameState.board.filter(
+        (c) => !gameState.selectedCards.includes(c),
+      ),
+      deck: gameState.deck,
+      selectedCards: [],
     };
   } else {
     return {
@@ -112,6 +119,34 @@ export function addCards(gameState: GameState): GameState {
     message: null,
     board: gameState.board.concat(gameState.deck.slice(0, 3)),
     deck: gameState.deck.slice(3),
+    selectedCards: gameState.selectedCards,
+  };
+}
+
+function hasValidSet(cards: Card[]): boolean {
+  let result = false;
+  cards.forEach((c1) => {
+    cards.forEach((c2) => {
+      cards.forEach((c3) => {
+        result = result || isValidSet([c1, c2, c3]).validity;
+      });
+    });
+  });
+
+  return result;
+}
+
+export function checkBoardHasValidSet(gameState: GameState): GameState {
+  return {
+    stage: gameState.stage,
+    message: {
+      text: hasValidSet(gameState.board)
+        ? "There is a valid set on this board"
+        : "There are no valid sets on this board",
+      type: "neutral",
+    },
+    board: gameState.board,
+    deck: gameState.deck,
     selectedCards: gameState.selectedCards,
   };
 }
