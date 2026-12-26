@@ -2,6 +2,16 @@ import type { Card } from "../types/Card";
 import type { GameState } from "../types/GameState";
 import { shuffle } from "../utils";
 
+export function startGame(gameState: GameState): GameState {
+  return {
+    stage: "GAME",
+    message: null,
+    board: gameState.board,
+    deck: gameState.deck,
+    selectedCards: gameState.selectedCards,
+  };
+}
+
 export function toggleCard(card: Card, gameState: GameState): GameState {
   if (
     !gameState.selectedCards.includes(card) &&

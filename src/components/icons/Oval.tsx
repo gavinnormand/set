@@ -24,7 +24,7 @@ export default function Oval({
         <svg
           key={i}
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 195.49 405"
+          viewBox="0 0 200.49 410"
           height={height}
         >
           <defs>
@@ -45,8 +45,8 @@ export default function Oval({
             </pattern>
           </defs>
           <rect
-            x="2.5"
-            y="2.5"
+            x="5"
+            y="5"
             width="190.49"
             height="400"
             rx="95.24"
@@ -60,7 +60,7 @@ export default function Oval({
             }
             stroke={getColorHex(color)}
             strokeMiterlimit="10"
-            strokeWidth="5"
+            strokeWidth="10"
           />
         </svg>
       ))}

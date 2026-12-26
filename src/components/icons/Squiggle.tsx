@@ -24,7 +24,7 @@ export default function Squiggle({
         <svg
           key={i}
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="10.36 42.03 205.46 405"
+          viewBox="7.86 39.53 210.46 410"
           height={height}
         >
           <defs>
@@ -55,7 +55,7 @@ export default function Squiggle({
             }
             stroke={getColorHex(color)}
             strokeMiterlimit="10"
-            strokeWidth="5"
+            strokeWidth="10"
           />
         </svg>
       ))}

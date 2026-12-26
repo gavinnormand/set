@@ -12,7 +12,7 @@ interface CardProps {
 export default function Card({ card, selected, onCardClick }: CardProps) {
   return (
     <div
-      className={`flex aspect-14/9 w-48 cursor-pointer items-center justify-center rounded-lg border-3 p-2 transition-colors ${!selected ? "border-black" : "border-green-500"}`}
+      className={`flex aspect-14/9 w-48 cursor-pointer items-center justify-center rounded-lg border-2 p-2 transition-colors ${!selected ? "border-black" : "border-green-500"}`}
       onClick={() => onCardClick(card)}
     >
       {card.shape === "OVAL" ? (

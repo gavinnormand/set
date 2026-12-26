@@ -24,7 +24,7 @@ export default function Diamond({
         <svg
           key={i}
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="4.65 39.18 216.88 410.7"
+          viewBox="1.83 33.82 222.53 421.42"
           height={height}
         >
           <defs>
@@ -55,7 +55,7 @@ export default function Diamond({
             }
             stroke={getColorHex(color)}
             strokeMiterlimit="10"
-            strokeWidth="5"
+            strokeWidth="10"
           />
         </svg>
       ))}
