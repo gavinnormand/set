@@ -2,13 +2,48 @@ import type { Card } from "../types/Card";
 import type { GameState } from "../types/GameState";
 import { shuffle } from "../utils";
 
-export function startGame(gameState: GameState): GameState {
+export function moveToPlayerSelect(gameState: GameState): GameState {
   return {
-    stage: "GAME",
+    stage: "PLAYER_SELECT",
     message: null,
     board: gameState.board,
     deck: gameState.deck,
     selectedCards: gameState.selectedCards,
+    score: gameState.score,
+    players: gameState.players,
+  };
+}
+
+export function moveToSearching(
+  players: number,
+  gameState: GameState,
+): GameState {
+  const playerMap = new Map<number, number>();
+  for (let i = 0; i < players; i++) {
+    playerMap.set(i + 1, 0);
+  }
+  console.log("test");
+
+  return {
+    stage: "SEARCHING",
+    message: null,
+    board: gameState.board,
+    deck: gameState.deck,
+    selectedCards: gameState.selectedCards,
+    score: playerMap,
+    players: players,
+  };
+}
+
+export function moveToSetting(gameState: GameState): GameState {
+  return {
+    stage: "SETTING",
+    message: null,
+    board: gameState.board,
+    deck: gameState.deck,
+    selectedCards: gameState.selectedCards,
+    score: gameState.score,
+    players: gameState.players,
   };
 }
 
@@ -23,6 +58,8 @@ export function toggleCard(card: Card, gameState: GameState): GameState {
       board: gameState.board,
       deck: gameState.deck,
       selectedCards: gameState.selectedCards,
+      score: gameState.score,
+      players: gameState.players,
     };
   } else {
     return {
@@ -33,6 +70,8 @@ export function toggleCard(card: Card, gameState: GameState): GameState {
       selectedCards: gameState.selectedCards.includes(card)
         ? gameState.selectedCards.filter((c) => c != card)
         : [...gameState.selectedCards, card],
+      score: gameState.score,
+      players: gameState.players,
     };
   }
 }
@@ -62,7 +101,17 @@ function isValidSet(cards: Card[]): {
   return { validity: failedChecks.length == 0, reason: failedChecks };
 }
 
-export function confirmSet(gameState: GameState): GameState {
+function updateScore(
+  score: Map<number, number>,
+  player: number,
+  delta: number,
+) {
+  const next = new Map(score);
+  next.set(player, (next.get(player) ?? 0) + delta);
+  return next;
+}
+
+export function confirmSet(player: number, gameState: GameState): GameState {
   if (gameState.selectedCards.length != 3) {
     return {
       stage: gameState.stage,
@@ -73,6 +122,8 @@ export function confirmSet(gameState: GameState): GameState {
       board: gameState.board,
       deck: gameState.deck,
       selectedCards: gameState.selectedCards,
+      score: gameState.score,
+      players: gameState.players,
     };
   }
 
@@ -80,7 +131,7 @@ export function confirmSet(gameState: GameState): GameState {
 
   if (!validation.validity) {
     return {
-      stage: gameState.stage,
+      stage: "SEARCHING",
       message: {
         text:
           "Not a valid set! The following checks failed:" + validation.reason,
@@ -88,27 +139,33 @@ export function confirmSet(gameState: GameState): GameState {
       },
       board: gameState.board,
       deck: gameState.deck,
-      selectedCards: gameState.selectedCards,
+      selectedCards: [],
+      score: updateScore(gameState.score, player, -1),
+      players: gameState.players,
     };
   } else if (gameState.board.length == 15) {
     return {
-      stage: gameState.stage,
+      stage: "SEARCHING",
       message: null,
       board: gameState.board.filter(
         (c) => !gameState.selectedCards.includes(c),
       ),
       deck: gameState.deck,
       selectedCards: [],
+      score: updateScore(gameState.score, player, 1),
+      players: gameState.players,
     };
   } else {
     return {
-      stage: gameState.stage,
+      stage: "SEARCHING",
       message: null,
       board: gameState.board
         .filter((c) => !gameState.selectedCards.includes(c))
         .concat(gameState.deck.slice(0, 3)),
       deck: gameState.deck.slice(3),
       selectedCards: [],
+      score: updateScore(gameState.score, player, 1),
+      players: gameState.players,
     };
   }
 }
@@ -120,6 +177,8 @@ export function shuffleBoard(gameState: GameState): GameState {
     board: shuffle(gameState.board),
     deck: gameState.deck,
     selectedCards: gameState.selectedCards,
+    score: gameState.score,
+    players: gameState.players,
   };
 }
 
@@ -130,6 +189,8 @@ export function addCards(gameState: GameState): GameState {
     board: gameState.board.concat(gameState.deck.slice(0, 3)),
     deck: gameState.deck.slice(3),
     selectedCards: gameState.selectedCards,
+    score: gameState.score,
+    players: gameState.players,
   };
 }
 
@@ -147,16 +208,32 @@ function hasValidSet(cards: Card[]): boolean {
 }
 
 export function checkBoardHasValidSet(gameState: GameState): GameState {
-  return {
-    stage: gameState.stage,
-    message: {
-      text: hasValidSet(gameState.board)
-        ? "There is a valid set on this board"
-        : "There are no valid sets on this board",
-      type: "neutral",
-    },
-    board: gameState.board,
-    deck: gameState.deck,
-    selectedCards: gameState.selectedCards,
-  };
+  const boardHasValidSet = hasValidSet(gameState.board);
+
+  if (gameState.deck.length == 0 && !boardHasValidSet) {
+    return {
+      stage: "POST_GAME",
+      message: null,
+      board: gameState.board,
+      deck: gameState.deck,
+      selectedCards: gameState.selectedCards,
+      score: gameState.score,
+      players: gameState.players,
+    };
+  } else {
+    return {
+      stage: gameState.stage,
+      message: {
+        text: hasValidSet(gameState.board)
+          ? "There is a valid set on this board"
+          : "There are no valid sets on this board",
+        type: "neutral",
+      },
+      board: gameState.board,
+      deck: gameState.deck,
+      selectedCards: gameState.selectedCards,
+      score: gameState.score,
+      players: gameState.players,
+    };
+  }
 }
